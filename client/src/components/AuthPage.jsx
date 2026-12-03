@@ -85,6 +85,20 @@ export default function AuthPage({ onLogin }) {
           >
             {loading ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
           </button>
+
+          <button
+            type="button"
+            className="btn btn-secondary"
+            style={{ width: '100%', marginTop: '0.6rem' }}
+            onClick={() => {
+              const demoUser = { id: 'demo', name: 'Aadhidhya S (Demo)', email: 'demo@smartdairy.com', role: 'admin' };
+              localStorage.setItem('sdf_demo', 'true');
+              localStorage.setItem('sdf_user', JSON.stringify(demoUser));
+              onLogin(demoUser);
+            }}
+          >
+            Continue in Demo Mode (No Backend)
+          </button>
         </form>
 
         <p style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.9rem' }}>

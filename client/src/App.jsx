@@ -158,6 +158,7 @@ export default function App() {
   const handleLogout = () => {
     localStorage.removeItem('sdf_token');
     localStorage.removeItem('sdf_user');
+    localStorage.removeItem('sdf_demo');
     setUser(null);
   };
 
