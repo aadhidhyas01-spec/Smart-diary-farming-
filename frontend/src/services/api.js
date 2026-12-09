@@ -1,5 +1,4 @@
-const API_BASE = 'http://localhost:5001/api';
-
+const API_BASE = `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/api`;
 export async function apiRequest(path, options = {}) {
   const token = localStorage.getItem('sdf_token');
   const headers = {
